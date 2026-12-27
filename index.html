@@ -101,6 +101,26 @@ html,body,button,input,select,textarea,#board{font-family:Vazirmatn,VazirLocal,T
 #pbar.min{flex-wrap:nowrap}#pbar.min>:not(#pgrip,#pp,#pnx,#pmin,span,.on){display:none}
 #menu .grid .b.ic{flex:0 0 22%;min-width:0;box-sizing:border-box;padding:7px 1px;text-align:center;line-height:1.3;display:flex;flex-direction:column;gap:3px;align-items:center;justify-content:center;color:#4527a0;font-size:11px}
 #menu .icons{grid-column:1/-1;display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:2px 0 4px}#menu .icons svg.i{width:28px;height:28px}
+.b,.psb,#pbar button{line-height:1.45;text-align:center;justify-content:center;overflow-wrap:anywhere}
+.b.s{white-space:normal;min-height:38px;max-width:100%;gap:6px;align-items:center}
+.grid{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}
+#menu .grid .b.ic{flex:0 0 23%;font-size:10.5px}
+#bar .b{overflow:hidden;white-space:nowrap}@media(max-width:420px){svg.i{width:20px;height:20px}}
+#ctx{flex-wrap:wrap;justify-content:center;max-height:30vh;overflow-y:auto}
+svg.d{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.psb{display:inline-flex;align-items:center;gap:4px}
+.mn{border:0;background:#eeeaf8;border-radius:10px;min-width:36px;height:32px;display:inline-flex;align-items:center;justify-content:center;color:#4527a0;margin-inline-start:auto;flex:none}
+#pbar{border-radius:16px;flex-direction:column;gap:6px;max-width:min(96vw,360px)}
+#pbar .r1,#pbar .r2{display:flex;gap:5px;align-items:center;justify-content:center}
+#pbar .r2{display:grid;grid-template-columns:repeat(3,1fr);width:100%}
+#pbar button{display:flex;align-items:center;gap:4px;border-radius:10px;white-space:normal;padding:6px 8px;font-size:12px}
+#pbar .zg{display:flex;direction:ltr}#pbar .zg button{border-radius:0}#pbar .zg button:first-child{border-radius:10px 0 0 10px}#pbar .zg button:last-child{border-radius:0 10px 10px 0}
+#pbar.min .r2,#pbar.min .zg{display:none}#pn{width:44px}
+#pages .pg svg.d{width:18px;height:18px;display:block;margin:auto}#pages .pg{font-size:10px;line-height:1.2}
+.spm{position:absolute;bottom:92px;pointer-events:auto;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;background:#fff;border-radius:14px;box-shadow:0 2px 10px #0004;padding:6px;transform:translateX(-50%);width:max-content}
+.spm button,.spm select{font:inherit;font-size:12px}.spm input{width:90px}
+#vkf{top:42%!important;bottom:auto!important;right:0!important;width:30px!important;height:44px!important;border-radius:12px 0 0 12px!important;font-size:18px!important;opacity:.85}
+body.dr #vkf{right:auto!important;left:0;border-radius:0 12px 12px 0!important}
 </style></head><body oncontextmenu="return false">
 <div id="bgl"></div><div id="stage"></div>
 <svg id="board" xmlns="http://www.w3.org/2000/svg"><g id="objs"></g><path id="live" fill="none" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/><g id="ov"></g><g id="lens"></g></svg><div id="ptr"></div>
@@ -109,10 +129,10 @@ html,body,button,input,select,textarea,#board{font-family:Vazirmatn,VazirLocal,T
 <div id="top"><div class="row" id="pages"></div><div class="row" id="ctx" hidden></div></div>
 <div id="ui"><div id="menu" hidden></div><div id="pen" hidden></div><div class="row" id="bar"></div></div>
 <div id="ins" hidden><img src="icon-192.png" alt=""><span id="insm">Smartboard را روی دستگاه نصب کنید</span><button class="b s" id="insb">نصب</button><button class="b s" id="insx">✕</button></div>
-<div class="ov" id="lib" hidden><div><h3>درس‌های من</h3><div id="lcur" hidden><b></b><button class="b s" id="lall">ذخیرهٔ تغییرات همهٔ صفحه‌ها</button><button class="b s" id="lone">ذخیرهٔ فقط صفحهٔ فعلی</button></div><input id="ln" placeholder="نام درس"><button class="b s" id="lsave">ذخیرهٔ درس فعلی</button><div id="llist"></div><button class="b s" id="lins">نصب برنامه روی دستگاه</button><button class="b s" id="lwipe" style="color:#c62828">حذف همهٔ اطلاعات برنامه</button><button class="b s" id="lx">بستن</button></div></div>
+<div class="ov" id="lib" hidden><div><h3>درس‌های من</h3><div id="lcur" hidden><b></b><button class="b s" id="lall">ذخیرهٔ همه</button><button class="b s" id="lone">ذخیرهٔ این صفحه</button></div><input id="ln" placeholder="نام درس"><button class="b s" id="lsave">ذخیرهٔ درس فعلی</button><div id="llist"></div><button class="b s" id="lins">نصب برنامه روی دستگاه</button><button class="b s" id="lwipe" style="color:#c62828">حذف همهٔ اطلاعات برنامه</button><button class="b s" id="lx">بستن</button></div></div>
 <div class="ov" id="start" hidden><div><h3>درس امروز را انتخاب کنید</h3><div class="grid" id="tpl"></div></div></div>
 <div id="toast"></div><button id="zm" hidden style="position:fixed;left:10px;top:112px;z-index:4;font:inherit;padding:6px 12px;border-radius:16px;border:1px solid #ccc;background:#fff;color:#222" onclick="VW.z=1;VW.x=VW.y=0;reView()"></button><button id="xt" hidden></button>
-<div id="pbar"><button id="pgrip" aria-label="جابه‌جایی منوی PDF">⠿</button><button id="pp">قبلی</button><span><input id="pn" type="number" min="1" inputmode="numeric"> <b id="pt"></b></span><button id="pnx">بعدی</button><button id="ptn">ورق با یک انگشت: خاموش</button><button id="pdr">کشیدن به راست = بعدی</button><button id="pz1">＋</button><button id="pz2">－</button><button id="pft">جا‌گیری</button><button id="pmv">جابه‌جایی</button><button id="pcl">بستن</button><button id="pmin" aria-label="کوچک یا بزرگ کردن منو">⋯</button></div>
+<div id="pbar"><div class="r1"><button id="pgrip" aria-label="جابه‌جایی منوی PDF">⠿</button><button id="pp" aria-label="صفحهٔ قبل"><svg class="d" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><span><input id="pn" type="number" min="1" inputmode="numeric"> <b id="pt"></b></span><button id="pnx" aria-label="صفحهٔ بعد"><svg class="d" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="zg"><button id="pz2" aria-label="کوچک‌نمایی"><svg class="d" viewBox="0 0 24 24"><path d="M10 4a6 6 0 100 12 6 6 0 000-12zM14.5 14.5L20 20M7.5 10h5"/></svg></button><button id="pz1" aria-label="بزرگ‌نمایی"><svg class="d" viewBox="0 0 24 24"><path d="M10 4a6 6 0 100 12 6 6 0 000-12zM14.5 14.5L20 20M7.5 10h5M10 7.5v5"/></svg></button></div><button id="pmin" aria-label="کوچک یا بزرگ کردن منو"></button></div><div class="r2"><button id="ptn"><svg class="d" viewBox="0 0 24 24"><path d="M8 12V5a2 2 0 014 0v6l6 2-2 8H9l-4-7z"/></svg><span>ورق لمسی</span></button><button id="pdr"><svg class="d" viewBox="0 0 24 24"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg><span>ورق: راست</span></button><button id="pft"><svg class="d" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>اندازهٔ صفحه</span></button><button id="pmv"><svg class="d" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg><span>جابه‌جایی</span></button><button id="pcl"><svg class="d" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg><span>بستن</span></button></div></div>
 <input type="file" id="fi" accept="image/*,application/pdf,.pdf,.jpg,.jpeg,.png,.webp" style="position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0">
 <div class="ov" id="tm" hidden><div id="se"><div class="sb"><button id="tcx">لغو</button><button id="tok">تأیید ✓</button></div><div id="sv"><svg></svg></div><textarea id="tt" dir="auto" rows="2" placeholder="متن خود را بنویسید..."></textarea><div id="sp"></div><div id="stabs"></div></div></div>
 <div class="ov" id="vw" hidden><img id="vi" alt=""><div class="vb"><button id="vx">✕</button><button id="vp">＋</button><button id="vm">－</button></div></div>
@@ -210,12 +230,13 @@ if(EN_){document.documentElement.lang='en';document.documentElement.dir='ltr';co
  const skip=n=>(n.nodeType==1?n:n.parentElement)?.closest('#board,#sv,textarea,script,style'),set=(o,k)=>{const v=TR(o[k]);if(v!==o[k])o[k]=v};
  const walk=n=>{if(skip(n))return;if(n.nodeType==3)return set(n,'nodeValue');if(n.nodeType!=1)return;['placeholder','aria-label'].forEach(a=>{const v=n.getAttribute(a);if(v&&TR(v)!==v)n.setAttribute(a,TR(v))});n.childNodes.forEach(walk)};
  new MutationObserver(ms=>ms.forEach(m=>m.type=='childList'?m.addedNodes.forEach(walk):walk(m.target))).observe(document.body,{childList:true,subtree:true,characterData:true});walk(document.body)}
+const ico=d=>`<svg class="d" viewBox="0 0 24 24"><path d="${d}"/></svg>`;
 const $=s=>document.querySelector(s),NS='http://www.w3.org/2000/svg',PI=Math.PI;
 const fa=n=>EN_?String(n):String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 const E=(t,a,c='')=>`<${t} ${Object.entries(a).map(([k,v])=>k+'="'+v+'"').join(' ')}>${c}</${t}>`;
 const board=$('#board'),L=$('#objs'),O=$('#ov'),LV=$('#live');
-var turn=false,flipR=true,tw=null,pdfSt=null,pdfUnlock=false,pBusy=false;
+var penMin=false,turn=false,flipR=true,tw=null,pdfSt=null,pdfUnlock=false,pBusy=false;
 let K=1,VX=0,VY=0,VP=[1,1],W,H,ctr={x:0,y:0,w:300},objs=[],sel=null,selA=null,mode='pen',col='#1e88e5',lw=4,smart=true,hist=[],hi=-1,uid=1,fm=(()=>{try{const v=localStorage.frame;return v==null?8:+v||0}catch(e){return 8}})(),manual=null;
 const COLS=['#212121','#e53935','#1e88e5','#43a047','#fb8c00','#8e24aa','#00acc1','#fdd835'];
 const get=id=>objs.find(o=>o.id===id);
@@ -389,7 +410,7 @@ function multiDown(o,p){if(!o||o.pdf)return;const had=multi.has(o.id);multi.add(
 
 /* ---------- charts and mind map ---------- */
 const CK={col:'ستونی',pie:'دایره‌ای',line:'خطی',dot:'نقطه‌ای',tree:'درختی',mind:'نقشه ذهنی'};
-const CPAL=[['#1e88e5','#e53935','#43a047','#fb8c00','#8e24aa','#00acc1'],['#0d47a1','#1565c0','#1976d2','#1e88e5','#42a5f5','#64b5f6'],['#d81b60','#f4511e','#7cb342','#5e35b1','#00897b','#6d4c41']];
+const CPAL=[['#1e88e5','#e53935','#43a047','#fb8c00','#8e24aa','#00acc1'],['#1f4e79','#c55a11','#2e7d32','#8b1e3f','#5b4b8a','#b8860b'],['#d81b60','#f4511e','#7cb342','#5e35b1','#00897b','#6d4c41']];
 const isMap=k=>k=='tree'||k=='mind',num=t=>parseFloat(String(t).replace(/[۰-۹٠-٩]/g,d=>'۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩'.indexOf(d)%10).replace('٫','.'))||0;
 function chartSvg(o){const P=CPAL[o.st%3],out=o.st==2,q=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;'),
   T=(x,y,t,z=14,f='#222')=>E('text',{x,y,'text-anchor':'middle','font-size':z,'font-weight':700,fill:f,direction:EN_?'ltr':'rtl'},q(t)),
@@ -502,7 +523,8 @@ function dlg(h){const d=document.createElement('div');d.style.cssText='position:
 const BTN='style="padding:10px;font:inherit;border:1px solid #cfd8dc;border-radius:10px;background:#f5f3ff;color:#4527a0;text-align:center;text-decoration:none"';
 function contactDlg(){const d=dlg(`<b>${EN_?'Contact the developer':'ارتباط با توسعه‌دهنده'}</b><div>${EN_?'Designed and developed by Jalal Salehi':'طراح و توسعه‌دهنده: جلال صالحی'}</div>
   <a ${BTN} href="tel:+989911377734" dir="ltr">📞 +989911377734</a><a ${BTN} href="https://instagram.com/jalalsalehi.ir" target="_blank" rel="noopener" dir="ltr">Instagram: @jalalsalehi.ir</a><a ${BTN} href="https://ble.ir/jalalsalehi_payesh" target="_blank" rel="noopener" dir="ltr">Bale: @jalalsalehi_payesh</a><button ${BTN} class="x">${EN_?'Close':'بستن'}</button>`);d.querySelector('.x').onclick=()=>d.remove()}
-function cycleDock(){DOCK={b:'l',l:'r',r:'b'}[DOCK];try{localStorage.dock=DOCK}catch(e){}applyDock();toast(EN_?{b:'Menu: bottom',l:'Menu: left side',r:'Menu: right side'}[DOCK]:{b:'منو: پایین',l:'منو: سمت چپ',r:'منو: سمت راست'}[DOCK])}
+function setDock(v){DOCK=v;try{localStorage.dock=v}catch(e){}applyDock()}
+const dockMenu=()=>openMenu('more',[['چیدمان',[['ستونی (چپ)',()=>setDock('l')],['ستونی (راست)',()=>setDock('r')],['ردیفی (پایین)',()=>setDock('b')]]]]);
 function applyDock(){document.body.classList.toggle('dl',DOCK=='l');document.body.classList.toggle('dr',DOCK=='r');layout();drawSel()}
 function applySM(){document.documentElement.style.setProperty('--sm',SM+'px');layout();drawSel()}
 function calDlg(){const ov=document.createElement('div');ov.style.cssText='position:fixed;inset:0;z-index:50;background:#fffffff0;touch-action:none;font:inherit';
@@ -522,7 +544,12 @@ document.documentElement.style.setProperty('--sm',SM+'px');document.body.classLi
 /* ---------- split board: several pens at once ---------- */
 const regOf=x=>Math.min(SPL.n-1,Math.floor(x/innerWidth*SPL.n)),spSave=()=>{try{localStorage.spl=JSON.stringify(SPL)}catch(e){}};
 const SPO=document.createElement('div');SPO.style.cssText='position:fixed;inset:0;z-index:3;pointer-events:none';document.body.appendChild(SPO);
-function spOverlay(){SPO.innerHTML='';for(let i=0;i<SPL.n;i++){const w=100/SPL.n;SPO.innerHTML+=`<div style="position:absolute;top:58px;bottom:90px;left:${i*w}%;width:${w}%;border-${i?'left':'right'}:${i?'3px dashed #7c4dff':'0'}"><span style="position:absolute;top:4px;left:50%;transform:translateX(-50%);background:${SPL.c[i].c};color:#fff;border-radius:12px;padding:1px 10px;font-size:12px">${EN_?'Pen ':'قلم '}${fa(i+1)}</span></div>`}}
+function spOverlay(){SPO.innerHTML='';const n=SPL.n;SPO.style.zIndex=4;for(let i=0;i<n;i++){const c=SPL.c[i],w=100/n,line=document.createElement('div'),m=document.createElement('div');
+ line.style.cssText=`position:absolute;top:58px;bottom:90px;left:${i*w}%;border-left:${i?'3px dashed #7c4dff':'0'}`;m.className='spm';m.style.left=(i+.5)*w+'%';m.style.maxWidth=`calc(${w}% - 8px)`;
+ const head=`<button class="psb" data-t><i style="width:14px;height:14px;border-radius:50%;background:${c.c}"></i>${EN_?'Pen ':'قلم '}${fa(i+1)}</button>`;
+ m.innerHTML=c.min?head:head+SPC.map(k=>`<button class="sw" data-c="${k}" style="background:${k};${c.c==k?'box-shadow:0 0 0 3px #7c4dff':''}"></button>`).join('')+`<select>${[['round','گرد'],['neon','نئونی'],['flat','تخت'],['arrow','پیکانی']].map(([v,l])=>`<option value="${v}" ${c.ps==v?'selected':''}>${l}</option>`).join('')}</select><input type="range" min="2" max="16" value="${c.lw}">`;
+ m.querySelector('[data-t]').onclick=()=>{c.min=!c.min;spSave();spOverlay()};m.querySelectorAll('[data-c]').forEach(x=>x.onclick=()=>{c.c=x.dataset.c;spSave();spOverlay()});
+ if(!c.min){m.querySelector('select').onchange=e=>{c.ps=e.target.value;spSave()};m.querySelector('input').oninput=e=>{c.lw=+e.target.value;spSave()}}SPO.append(line,m)}}
 function spStart(e,r){const g=document.createElementNS('http://www.w3.org/2000/svg','g');LVX.after(g);const p=pt(e);SPS.set(e.pointerId,{r,P:[[p.x,p.y]],g,c:SPL.c[r]});spPrev(SPS.get(e.pointerId))}
 function spPrev(s){const c=s.c;if(c.ps=='round'){s.g.innerHTML=E('path',{d:'M'+s.P.map(p=>p.join(' ')).join('L')+(s.P.length<2?'l.1 0':''),fill:'none',stroke:c.c,'stroke-width':c.lw,'stroke-linecap':'round','stroke-linejoin':'round'})}else livePrev(s.P,c,s.g)}
 function spMove(e){const s=SPS.get(e.pointerId),p=pt(e),l=s.P.at(-1);if(Math.hypot(p.x-l[0],p.y-l[1])>=2.5){s.P.push([p.x,p.y]);spPrev(s)}}
@@ -625,10 +652,10 @@ function ctxb(){penUI();const o=get(sel),c=$('#ctx');c.innerHTML='';if(mode=='mu
  if(t=='shape'&&o.k!='line'&&o.k!='arrow')A.push(['🎨 پرکردن: '+['بدون','شفاف','هاشور','توپر'][o.f||0],()=>{o.f=((o.f||0)+1)%4;if(o.f>1)o.fc=o.fc||col;upd(o)}]);
  if(t=='img'&&o.pdf)A.push(['◀ صفحهٔ قبل',()=>goPage(pdfSt.pg-1)],[fa(o.pg)+' از '+fa(o.np),()=>{}],['صفحهٔ بعد ▶',()=>goPage(pdfSt.pg+1)]);
  if(t=='emo')A.push(['A＋',()=>{o.size*=1.2;upd(o)}],['A－',()=>{o.size/=1.2;upd(o)}],['➕ ۵ تا کپی',()=>{for(let i=1;i<=5;i++){const n=JSON.parse(JSON.stringify(o));n.x+=i*o.size*o.s*1.05;add(n,{nc:1,ks:1})}commit()}]);
- if(t=='chart')A.push(['ویرایش داده‌ها و سبک',()=>editChart(o)]);
+ if(t=='chart')A.push(['ویرایش',()=>editChart(o)]);
  if(t=='tg')A.push(['🎨 رنگ فعلی',()=>{o.fc=col;upd(o)}]);
  if(t=='text')A.push(['✏️ ویرایش',()=>openText(o)],['A＋',()=>{o.size*=1.15;upd(o)}],['A－',()=>{o.size/=1.15;upd(o)}]);
- if(t=='img')A.push(['🔍＋ زوم',()=>{o.s*=1.2;setT(o);drawSel();commit()}],['🔍－',()=>{o.s/=1.2;setT(o);drawSel();commit()}],['🖼 نمایش بزرگ',()=>openViewer(o.src)]);
+ if(t=='img')A.push(['بزرگ‌تر',()=>{o.s*=1.2;setT(o);drawSel();commit()}],['کوچک‌تر',()=>{o.s/=1.2;setT(o);drawSel();commit()}],['🖼 نمایش بزرگ',()=>openViewer(o.src)]);
  if(SYM[t])A.push([o.paint===0?'رنگ‌آمیزی: خاموش':'رنگ‌آمیزی: روشن',()=>{o.paint=o.paint===0?1:0;upd(o)}],
    [o.mir?'آینهٔ خودکار: روشن':'آینهٔ خودکار: خاموش',()=>{o.mir=o.mir?0:1;upd(o)}],
    [['کمرنگ کردن','فقط خط قرینه','پررنگ کردن'][o.fade||0],()=>{o.fade=((o.fade||0)+1)%3;if(o.fade)toFront(o);upd(o);if(o.fade)toast('با دستگیرهٔ ✥ خط قرینه را روی شکل بیندازید')}],
@@ -655,15 +682,15 @@ const IC={point:'M9 11V5a2 2 0 014 0v6l5 1a2 2 0 012 2l-1 7H10l-5-6a2 2 0 013-2z
 function btn(icon,label,fn,key){const b=document.createElement('button');b.className='b';b.innerHTML=`<svg class="i" viewBox="0 0 24 24"><path d="${IC[icon]}"/></svg>${label}`;b.onclick=fn;if(key)b.dataset.k=key;bar.appendChild(b);return b}
 const mk_=(k,b)=>b.dataset.m=k;
 const XT={laser:['لیزر','laser'],finger:['انگشت اشاره','pointer'],cursor:['نشانگر','cursor'],bucket:['سطل رنگ','paint bucket'],hatch:['هاشور','hatching'],erase:['پاک‌کن','eraser']};
-function penUI(){const xt=$('#xt'),n=XT[mode];xt.hidden=!n;if(n)xt.textContent=EN_?'✕ Close '+n[1]:'✕ بستن '+n[0];bar.querySelectorAll('button').forEach(b=>b.classList.toggle('on',menu.hidden?(b.dataset.m=='ptr'?PM.includes(mode):b.dataset.k==(mode=='hl'?'pen':mode)):b.dataset.m==menu._k));const hb=$('.hlb');if(hb){hb.classList.toggle('on',mode=='hl');$('#pen').querySelectorAll('.psb:not(.hlb)').forEach(x=>x.style.opacity=mode=='hl'?.6:1)}$('#pen').dataset.p=mode=='pen'||mode=='hl'||get(sel)?.t=='stroke'?1:0;$('#pen').dataset.t=mode=='text'||get(sel)?.t=='text'?1:0;$('#pen').hidden=!menu.hidden||!(sel||['pen','hl','text','bucket','hatch'].includes(mode))}
+function penUI(){const xt=$('#xt'),n=XT[mode];xt.hidden=!n;if(n)xt.textContent=EN_?'✕ Close '+n[1]:'✕ بستن '+n[0];bar.querySelectorAll('button').forEach(b=>b.classList.toggle('on',menu.hidden?(b.dataset.m=='ptr'?PM.includes(mode):b.dataset.k==(mode=='hl'?'pen':mode)):b.dataset.m==menu._k));const hb=$('.hlb');if(hb){hb.classList.toggle('on',mode=='hl');$('#pen').querySelectorAll('.psb:not(.hlb)').forEach(x=>x.style.opacity=mode=='hl'?.6:1)}$('#pen').dataset.p=mode=='pen'||mode=='hl'||get(sel)?.t=='stroke'?1:0;$('#pen').dataset.t=mode=='text'||get(sel)?.t=='text'?1:0;$('#pen').hidden=!menu.hidden||!(sel||['pen','hl','text','bucket','hatch'].includes(mode))||penMin||['chart','table','img','ws'].includes(get(sel)?.t)||(SPL.n>0&&mode=='pen'&&!sel)}
 function setMode(m){mode=m;manual=null;if(m!='multi')multi.clear();bar.querySelectorAll('[data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k==m));if(m!='select')select(null);if(pdfUnlock&&m!='select'){pdfUnlock=false;const pi=pdfImg();if(pi)render(pi)}ptr.style.display='none';ptr._m=0;board.classList.toggle('bk',m=='bucket'||m=='hatch');penUI();board.style.cursor=m=='pen'||m=='hl'?'crosshair':m=='laser'?'none':'default'}
 /* آیکون‌های منوی «بیشتر» */
-const MI={'تقسیم صفحه':'M3 4h18v16H3zM9 4v16M15 4v16','جای منو':'M4 4h4v16H4zM12 8h8M12 12h8M12 16h8','کالیبره و حاشیهٔ امن':'M12 3v4M12 17v4M3 12h4M17 12h4M12 12h.01M4 4h16v16H4z','ارتباط با توسعه‌دهنده':'M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z','درس‌های من':'M3 6h6l2 2h10v11H3z','درس آماده':'M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14','تصویر / PDF':'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15 9h.01','پس‌زمینه':'M3 3h18v18H3zM3 9h18M3 15h18M9 3v18M15 3v18','انتخاب کادر':'M3 3h18v18H3zM7 7h10v10H7z','تمام‌صفحه':'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5','پنهان کردن منو':'M3 12s3-6 9-6 9 6 9 6-3 6-9 6-9-6-9-6zM4 4l16 16','پاک کردن صفحه':'M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5','رسم جدول':'M3 5h18v14H3zM3 10h18M3 15h18M9 5v14M15 5v14','کاربرگ':'M6 3h9l4 4v14H6zM9 9h7M9 13h7M9 17h4','نمودار':'M4 4v16h16M8 17v-5M12 17V8M16 17v-8','سطل رنگ':'M4 11l7-7 7 7-7 7zM4 11h14M8 3l3 3M20 14q3 4 0 5q-3-1 0-5','English / فارسی':'M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c3 2.5 5 5.5 5 9s-2 6.5-5 9c-3-2.5-5-5.5-5-9s2-6.5 5-9z',
+const MI={'ستونی (چپ)':'M3 4h18v16H3zM8 4v16','ستونی (راست)':'M3 4h18v16H3zM16 4v16','ردیفی (پایین)':'M3 4h18v16H3zM3 15h18','تقسیم صفحه':'M3 4h18v16H3zM9 4v16M15 4v16','جای منو':'M4 4h4v16H4zM12 8h8M12 12h8M12 16h8','تنظیم صفحه':'M12 3v4M12 17v4M3 12h4M17 12h4M12 12h.01M4 4h16v16H4z','پشتیبانی':'M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z','درس‌های من':'M3 6h6l2 2h10v11H3z','درس آماده':'M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14','تصویر و PDF':'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15 9h.01','پس‌زمینه':'M3 3h18v18H3zM3 9h18M3 15h18M9 3v18M15 3v18','کادر':'M3 3h18v18H3zM7 7h10v10H7z','تمام‌صفحه':'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5','پنهان‌سازی':'M3 12s3-6 9-6 9 6 9 6-3 6-9 6-9-6-9-6zM4 4l16 16','پاک‌سازی':'M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13M10 11v5M14 11v5','جدول':'M3 5h18v14H3zM3 10h18M3 15h18M9 5v14M15 5v14','کاربرگ':'M6 3h9l4 4v14H6zM9 9h7M9 13h7M9 17h4','نمودار':'M4 4v16h16M8 17v-5M12 17V8M16 17v-8','سطل رنگ':'M4 11l7-7 7 7-7 7zM4 11h14M8 3l3 3M20 14q3 4 0 5q-3-1 0-5','English / فارسی':'M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c3 2.5 5 5.5 5 9s-2 6.5-5 9c-3-2.5-5-5.5-5-9s2-6.5 5-9z',
  'هاشور':'M4 4h16v16H4zM4 10l6-6M4 16L16 4M8 20L20 8M14 20l6-6','ذره‌بین':'M10 4a6 6 0 100 12 6 6 0 000-12zM14.5 14.5L20 20M7.5 10h5M10 7.5v5','نصب برنامه':'M12 3v11M8 10l4 4 4-4M5 16v4h14v-4'};
 function openMenu(key,tabs,i=0){if(!menu.hidden&&menu._k===key&&!tabs.keep){menu.hidden=true;return penUI()}menu._k=key;menu.className=key;menu.innerHTML='<div class="tabs"></div><div class="grid"></div>';
  const mk=(l,f,p)=>{const b=document.createElement('button');b.className='b s';b.textContent=key=='emo'||key=='dig'?l:clean(l);b.onclick=f;menu.querySelector(p).appendChild(b);if(key=='more'&&MI[l]){b.classList.add('ic');b.title=b.textContent;let r=menu.querySelector('.icons');if(!r){r=document.createElement('div');r.className='icons';menu.querySelector(p).prepend(r)}r.appendChild(b);b.insertAdjacentHTML('afterbegin',`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${MI[l]}"/></svg>`)}return b};
  if(tabs.length>1)tabs.forEach(([t],n)=>{const b=mk(t,()=>{tabs.keep=1;openMenu(key,tabs,n);tabs.keep=0},'.tabs');if(n==i)b.classList.add('on')});
- tabs[i][1].forEach(([l,f])=>mk(l,()=>{menu.hidden=true;if(key!='more')setMode('select');f();penUI()},'.grid'));menu.hidden=false;penUI()}
+ tabs[i][1].forEach(([l,f])=>mk(l,()=>{menu.hidden=true;if(key!='more')setMode('select');f();penUI()},'.grid'));menu.querySelector('.tabs').appendChild(mnb(()=>{menu.hidden=true;penUI()}));menu.hidden=false;penUI()}
 const hideMenu=()=>{menu.hidden=true;penUI()};
 const SH=[['〰️ خط',()=>S('line',220)],['➡️ پیکان',()=>S('arrow',220)],['▭ مستطیل',()=>S('rect',190,110)],['◻️ مربع',()=>S('rect',130,130)],['⚪ دایره',()=>S('circle',130,130)],['⬭ بیضی',()=>S('circle',190,110)],['△ مثلث',()=>S('tri',150,130)],['◺ قائم‌الزاویه',()=>S('rtri',130,130)],['◇ لوزی',()=>S('rh',140,170)],['⏢ ذوزنقه',()=>S('trap',180,110)],['▱ متوازی‌الاضلاع',()=>S('para',180,110)],['⬠ پنج‌ضلعی',()=>S('pent',140,140)],['⬡ شش‌ضلعی',()=>S('hex',140,140)],['⭐ ستاره',()=>S('star',150,150)]];
 const S=(k,w,h)=>add({t:'shape',k,w,h,c:col,lw,f:0});
@@ -697,21 +724,22 @@ function addTangram(){const u=Math.min(55,ctr.w/4.6),Pc=[[[0,0],[2,2],[0,4]],[[0
 const ED=[['① یکی',()=>add({t:'edu',k:'u'})],['⑩ ده‌تایی',()=>add({t:'edu',k:'t'})],['💯 صدتایی',()=>add({t:'edu',k:'h'})],['🧊 هزارتایی',()=>add({t:'edu',k:'k'})],['🕒 ساعت',()=>add({t:'clk',hh:3,mm:0})],['▦ جدول ارزش مکانی',()=>openMenu('pv',[['ارزش مکانی',[['تا هزار',4],['تا صد هزار',6],['تا صد میلیون',9],['تا صد میلیارد',12]].map(([l,n])=>[l,()=>add({t:'pv',n,s:Math.min(1.2,ctr.w/(n*78))})])]])],['➕ محور مختصات',()=>add({t:'cs'})],['🦋 تقارن',()=>add({t:'sym'})],['🧩 تانگرام',addTangram]];
 const EM=[['🍎 سیب','🍎'],['⚽ توپ','⚽'],['⭐ ستاره','⭐'],['🍊 پرتقال','🍊'],['🎈 بادکنک','🎈'],['🍫 شکلات','🍫'],['🐟 ماهی','🐟'],['🌸 گل','🌸'],['🍬 آب‌نبات','🍬'],['🍓 توت‌فرنگی','🍓'],['🚗 ماشین','🚗'],['🦆 اردک','🦆']].map(([l,e])=>[l,()=>add({t:'emo',e,size:44})]);
 const TL=[['📐 نقاله',()=>add({t:'prot'})],['📐 گونیا ۴۵°',()=>add({t:'sq',v:45})],['📐 گونیا ۳۰-۶۰°',()=>add({t:'sq',v:60})],['🧭 پرگار',()=>add({t:'cmp',r:120,th:0,c:col,lw,dm:0})],['📏 خط‌کش',()=>add({t:'rl'})],['∠ رسم زاویه',()=>add({t:'ang',a:0,b:60,la:150,lb:150,c:col,lw})]];
-mk_('selm',btn('select','انتخاب',()=>{setMode('select');openMenu('selm',[['انتخاب',[['انتخاب تکی',()=>{}],['انتخاب چندتایی',()=>{setMode('multi');toast('روی موارد بزنید؛ برای جابه‌جایی بکشید')}],['انتخاب همه',selectAll]]]])},'select'));btn('pen','قلم',()=>{setMode('pen');hideMenu()},'pen');btn('erase','پاک‌کن',()=>{setMode('erase');hideMenu()},'erase');btn('text','متن',()=>{setMode('text');hideMenu()},'text');
+mk_('selm',btn('select','انتخاب',()=>{setMode('select');openMenu('selm',[['انتخاب',[['انتخاب تکی',()=>{}],['انتخاب چندتایی',()=>{setMode('multi');toast('روی موارد بزنید؛ برای جابه‌جایی بکشید')}],['انتخاب همه',selectAll]]]])},'select'));btn('pen','قلم',()=>{penMin=false;setMode('pen');hideMenu()},'pen');btn('erase','پاک‌کن',()=>{setMode('erase');hideMenu()},'erase');btn('text','متن',()=>{setMode('text');hideMenu()},'text');
 mk_('sh',btn('shape','اشکال',()=>openMenu('sh',[['اشکال',SH]])));
 const NL=()=>add({t:'nl',w:Math.min(ctr.w,820),ar:[]});
 mk_('math',btn('math','ریاضی',()=>openMenu('math',[['عدد',[['محور اعداد',NL],...ED.slice(0,6)]],['کسر و تناسب',[['کسر (صورت و مخرج خالی)',()=>add({t:'frac2'})],['تناسب (چهارخانه‌ای)',()=>add({t:'prop'})],...FR]],['زاویه',ANG],['مساحت',cards(0,7)],['حجم و گنجایش',cards(7,15)],['هندسه',[['محور مختصات',ED[6][1]],['تقارن',ED[7][1]],['تقارن روی صفحهٔ شطرنجی',()=>add({t:'symg'})],['تانگرام',addTangram],...SH]],['اندازه‌گیری',[...TL,ED[4]]]])));
 mk_('ptr',btn('point','نشانگر',()=>openMenu('ptr',[['نشانگر',[...PT,['خاموش',()=>setMode('select')]]]])));
 mk_('emo',btn('emoji','ایموجی',()=>openMenu('emo',EMJ)));btn('undo','برگشت',undo);btn('redo','جلو',redo);
 let smart_=()=>{smart=!smart;toast(smart?'مرتب‌ساز روشن شد':'قلم آزاد')};
-mk_('more',btn('more','بیشتر',()=>openMenu('more',[['بیشتر',[['درس‌های من',()=>openLib()],['English / فارسی',setLang],['درس آماده',()=>$('#start').hidden=false],['نصب برنامه',()=>matchMedia('(display-mode: standalone)').matches?toast('برنامه نصب شده است'):install()],['رسم جدول',newTable],['تقسیم صفحه',splitDlg],['جای منو',cycleDock],['کالیبره و حاشیهٔ امن',calDlg],['ارتباط با توسعه‌دهنده',contactDlg],['کاربرگ',newWs],['نمودار',()=>openMenu('chart',[['نمودار',Object.entries(CK).map(([k,n])=>[n,()=>newChart(k)])]])],['سطل رنگ',()=>setMode('bucket')],['هاشور',()=>setMode('hatch')],['ذره‌بین',()=>{lens.on=!lens.on;lens.x=ctr.x;lens.y=ctr.y;drawLens()}],['تصویر / PDF',()=>{bgPick=0;$('#fi').click()}],['پس‌زمینه',()=>openMenu('bg',[['پس‌زمینه',BG]])],['انتخاب کادر',()=>openMenu('frame',[['کادر',FRAMES.map(([n],i)=>[n,()=>{fm=i;try{localStorage.frame=i}catch(e){}layout()}])]])],['تمام‌صفحه',()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()}],['پنهان کردن منو',()=>ui(0)],['پاک کردن صفحه',()=>{if(objs.length&&confirm('همهٔ صفحه پاک شود؟')){objs=[];L.innerHTML='';sel=null;pdfSt=null;pdfUI();drawSel();ctxb();commit()}}]]]])));
+mk_('more',btn('more','بیشتر',()=>openMenu('more',[['بیشتر',[['درس‌های من',()=>openLib()],['English / فارسی',setLang],['درس آماده',()=>$('#start').hidden=false],['نصب برنامه',()=>matchMedia('(display-mode: standalone)').matches?toast('برنامه نصب شده است'):install()],['جدول',newTable],['تقسیم صفحه',splitDlg],['چیدمان',dockMenu],['تنظیم صفحه',calDlg],['پشتیبانی',contactDlg],['کاربرگ',newWs],['نمودار',()=>openMenu('chart',[['نمودار',Object.entries(CK).map(([k,n])=>[n,()=>newChart(k)])]])],['سطل رنگ',()=>setMode('bucket')],['هاشور',()=>setMode('hatch')],['ذره‌بین',()=>{lens.on=!lens.on;lens.x=ctr.x;lens.y=ctr.y;drawLens()}],['تصویر و PDF',()=>{bgPick=0;$('#fi').click()}],['پس‌زمینه',()=>openMenu('bg',[['پس‌زمینه',BG]])],['کادر',()=>openMenu('frame',[['کادر',FRAMES.map(([n],i)=>[n,()=>{fm=i;try{localStorage.frame=i}catch(e){}layout()}])]])],['تمام‌صفحه',()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()}],['پنهان‌سازی',()=>ui(0)],['پاک‌سازی',()=>{if(objs.length)askSave('پاک‌سازی صفحه',()=>{objs=[];L.innerHTML='';sel=null;pdfSt=null;pdfUI();drawSel();ctxb();commit()})}]]]])));
 const pen=$('#pen');
 [['round','گرد'],['neon','نئونی'],['flat','تخت'],['arrow','پیکانی']].forEach(([v,l])=>{const b=document.createElement('button');b.className='psb'+(v=='round'?' on':'');b.textContent=l;b.onclick=()=>{PS=v;if(mode=='hl')setMode('pen');pen.querySelectorAll('.psb:not(.smb)').forEach(x=>x.classList.toggle('on',x==b));const o=get(sel);if(o&&o.t=='stroke'){o.ps=v;upd(o)}else setMode('pen')};pen.appendChild(b)});
 {const b=document.createElement('button');b.className='psb hlb';b.textContent='هایلایت';b.onclick=()=>setMode('hl');pen.appendChild(b)}
-{const b=document.createElement('button');b.className='psb smb on';b.textContent='مرتب‌ساز قلم';b.onclick=()=>{smart_();b.classList.toggle('on',smart);if(mode!='pen')setMode('pen')};pen.appendChild(b)}
+{const b=document.createElement('button');b.className='psb smb on';b.textContent='مرتب‌ساز';b.onclick=()=>{smart_();b.classList.toggle('on',smart);if(mode!='pen')setMode('pen')};pen.appendChild(b)}
 COLS.forEach(c=>{const b=document.createElement('button');b.className='sw';b.style.background=c;b.dataset.c=c;b.setAttribute('aria-label','رنگ '+c);b.onclick=()=>setColor(c);pen.appendChild(b)});
 const cc=document.createElement('input');cc.type='color';cc.id='cc';cc.value='#1e88e5';cc.oninput=()=>setColor(cc.value,1);cc.onchange=()=>setColor(cc.value);pen.appendChild(cc);
-const lr=document.createElement('input');lr.type='range';lr.id='lwv';lr.min=1;lr.max=16;lr.value=lw;lr.setAttribute('aria-label','ضخامت');lr.oninput=()=>{lw=+lr.value;const o=get(sel);if(o){if(o.lw!=null)o.lw=lw;if(o.t=='nl'&&selA!=null&&o.ar[selA])o.ar[selA].w=lw;render(o);drawSel()}};lr.onchange=()=>{if(sel)commit()};pen.appendChild(lr);
+const mnb=f=>{const b=document.createElement('button');b.className='mn';b.setAttribute('aria-label','کوچک کردن');b.innerHTML=ico('M6 9l6 6 6-6');b.onclick=f;return b};
+const lr=document.createElement('input');lr.type='range';lr.id='lwv';lr.min=1;lr.max=16;lr.value=lw;lr.setAttribute('aria-label','ضخامت');lr.oninput=()=>{lw=+lr.value;const o=get(sel);if(o){if(o.lw!=null)o.lw=lw;if(o.t=='nl'&&selA!=null&&o.ar[selA])o.ar[selA].w=lw;render(o);drawSel()}};lr.onchange=()=>{if(sel)commit()};pen.appendChild(lr);pen.appendChild(mnb(()=>{penMin=true;penUI()}));
 $('#xt').onclick=()=>{ptr.style.display='none';setMode('pen')};
 function ui(show){$('#ui').style.display=$('#top').style.display=show?'flex':'none';$('#float').style.display=show?'none':'block'}
 function setColor(c,live){col=c;pen.querySelectorAll('.sw').forEach(s=>s.classList.toggle('on',s.dataset.c==c));cc.value=c;const o=get(sel);if(!o)return;
@@ -759,8 +787,8 @@ async function goPage(n){const S=pdfSt;if(!S||pBusy)return;n=clamp(Math.round(+n
   const a=S.ann[n],list=a?unpack(a.j):[];if(a)follow(list,a.g,geom(img));objs=[img,...list];lastG=geom(img);L.innerHTML='';objs.forEach(mount);sel=null;drawSel();ctxb();hist=[];hi=-1;commit();pdfUI();
   if(n<S.np)pdfPage(S.key,n+1).catch(()=>{})}catch(e){toast('خطا در بارگذاری صفحه')}pBusy=false}
 function swipe(dx,dy){if(pdfSt&&Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.4)goPage(pdfSt.pg+((dx>0)==flipR?1:-1))}
-$('#ptn').onclick=()=>{turn=!turn;$('#ptn').classList.toggle('on',turn);$('#ptn').textContent='ورق با یک انگشت: '+(turn?'روشن':'خاموش');toast(turn?'حالا با کشیدن یک انگشت ورق می‌زنید؛ برای نوشتن خاموشش کنید':'نوشتن فعال شد؛ با دو انگشت هم می‌توانید ورق بزنید')};
-$('#pdr').onclick=()=>{flipR=!flipR;$('#pdr').textContent=flipR?'کشیدن به راست = بعدی':'کشیدن به چپ = بعدی'};
+$('#ptn').onclick=()=>{turn=!turn;$('#ptn').classList.toggle('on',turn);toast(turn?'حالا با کشیدن یک انگشت ورق می‌زنید؛ برای نوشتن خاموشش کنید':'نوشتن فعال شد؛ با دو انگشت هم می‌توانید ورق بزنید')};
+$('#pdr').onclick=()=>{flipR=!flipR;$('#pdr span').textContent=flipR?'ورق: راست':'ورق: چپ'};
 const tps=new Map();let two=null;
 ['pointerdown','pointermove'].forEach(t=>board.addEventListener(t,e=>{if(e.pointerType!='touch')return;if(t=='pointermove'){if(tps.has(e.pointerId))tps.get(e.pointerId).c=[e.clientX,e.clientY];return}
  if(e.isPrimary){tps.clear();two=null}tps.set(e.pointerId,{s:[e.clientX,e.clientY],c:[e.clientX,e.clientY]});
@@ -775,7 +803,7 @@ board.addEventListener('pointerup',tend,true);board.addEventListener('pointercan
   const top=$('#top'),min=top.offsetHeight?top.getBoundingClientRect().bottom+4:6,max=Math.max(min,innerHeight-h-6);let x,y;
   if(pos){x=pos[0];y=pos[1]}else{x=(innerWidth-w)/2;y=(U.offsetHeight?U.getBoundingClientRect().top:innerHeight-28)-h-8}
   P.style.left=clamp(x,4,Math.max(4,innerWidth-w-4))+'px';P.style.top=clamp(y,pos?6:min,max)+'px'};
- const size=()=>{P.classList.toggle('min',mini);N.textContent=mini?'⋯':'—';place()};
+ const size=()=>{P.classList.toggle('min',mini);N.innerHTML=`<svg class="d" viewBox="0 0 24 24"><path d="${mini?'M6 9l6 6 6-6':'M6 15l6-6 6 6'}"/></svg>`;place()};
  N.onclick=()=>{mini=!mini;keep('pbarMin',mini?'1':'0');size()};
  G.onpointerdown=e=>{G.setPointerCapture(e.pointerId);const r=P.getBoundingClientRect();dg={x:e.clientX-r.left,y:e.clientY-r.top,sx:e.clientX,sy:e.clientY,m:0}};
  G.onpointermove=e=>{if(!dg||(!dg.m&&Math.hypot(e.clientX-dg.sx,e.clientY-dg.sy)<5))return;dg.m=1;pos=[e.clientX-dg.x,e.clientY-dg.y];place()};
@@ -787,7 +815,7 @@ $('#pp').onclick=()=>goPage(pdfSt.pg-1);$('#pnx').onclick=()=>goPage(pdfSt.pg+1)
 $('#pz1').onclick=()=>{const i=pdfImg();if(i){i.s*=1.15;render(i);commit()}};$('#pz2').onclick=()=>{const i=pdfImg();if(i){i.s/=1.15;render(i);commit()}};
 $('#pft').onclick=()=>{const i=pdfImg();if(i){fitPdf(i,i.h/i.w);render(i);drawSel();commit()}};
 $('#pmv').onclick=()=>{const i=pdfImg();if(!i)return;pdfUnlock=true;setMode('select');render(i);select(i.id);toast('صفحه را بکشید یا با دستگیره‌ها تغییر اندازه دهید')};
-$('#pcl').onclick=()=>{if(confirm('PDF بسته شود؟ یادداشت‌های صفحه‌ها پاک می‌شوند.')){closePdf();commit()}};
+$('#pcl').onclick=()=>{askSave('بستن PDF',()=>{closePdf();commit()})};
 async function gotoPg(o,n){if(!pdfs[o.pdf]&&!pbuf[o.pdf])return toast('برای تغییر صفحه، PDF را دوباره وارد کنید');n=clamp(n,1,o.np);if(n==o.pg)return;try{const r=await pdfPage(o.pdf,n);o.src=r.src;o.h=o.w*r.r;o.pg=n;upd(o)}catch(e){toast('خطا در بارگذاری صفحه')}}
 $('#fi').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.type=='application/pdf'||/\.pdf$/i.test(f.name)){addPdf(f);return}
  const r=new FileReader();r.onerror=()=>toast('فایل خوانده نشد');r.onload=()=>{if(bgPick){bgPick=0;bg('#fff',`url(${r.result})`,'cover');return}const im=new Image();im.onload=()=>{const k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);
@@ -966,7 +994,7 @@ async function savePdf(){const S=pdfSt,cimg=pdfImg();toast('در حال ساخت
   if(!doc)doc=new jspdf.jsPDF({unit:'pt',format:f,orientation:or});else doc.addPage(f,or);doc.addImage(c.toDataURL('image/jpeg',.9),'JPEG',0,0,f[0],f[1])}
  down(doc.output('blob'),'dars-'+Date.now()+'.pdf');toast('PDF ذخیره شد')}
 async function saveChanges(){if(pBusy)return;try{if(pdfSt&&pdfImg())return await savePdf();const im=objs.find(o=>o.t=='img');png(await shot(objs,im?bounds(im):full(),im?Math.max(2,1400/(im.w*im.s)):2,BGV),im?'tasvir':'takhte')}catch(e){toast('ذخیره نشد؛ برای PDF بار اول اینترنت لازم است')}}
-const saveMenu=()=>openMenu('more',[['ذخیره',[['ذخیرهٔ تغییرات در درس فعلی',()=>lessonUpdate(0)],['فقط نوشته، بدون پس‌زمینه (PNG)',()=>saveText().catch(()=>toast('ذخیره نشد'))],['ذخیرهٔ تغییرات تصویر / PDF',saveChanges],['PNG کل تخته',async()=>{try{const q=allBox();png(await shot(objs,q,Math.min(2,4000/Math.max(q.w,q.h)),BGV),'takhte')}catch(e){toast('ذخیره نشد')}}]]]]);
+const saveMenu=()=>openMenu('more',[['ذخیره',[['ذخیره در درس',()=>lessonUpdate(0)],['PNG نوشته‌ها',()=>saveText().catch(()=>toast('ذخیره نشد'))],['ذخیرهٔ تصویر/PDF',saveChanges],['PNG تخته',async()=>{try{const q=allBox();png(await shot(objs,q,Math.min(2,4000/Math.max(q.w,q.h)),BGV),'takhte')}catch(e){toast('ذخیره نشد')}}]]]]);
 /* ---------- user fonts (licensed files) ---------- */
 let UF={};
 const FA_N={dana:'دانا',peyda:'پیدا',pinar:'پینار'};
@@ -1007,9 +1035,9 @@ const thumb=()=>`<svg viewBox="${board.getAttribute('viewBox')}">${L.innerHTML}<
 function snap(){pages[cur]={vp:VP,j:pack({o:objs,bg:BGV}),pdf:pdfSt,t:thumb(),c:BGV[0]}}
 function strip(){const P=$('#pages');P.innerHTML='';const mk=(h,f,on)=>{const b=document.createElement('button');b.className='pg'+(on?' on':'');b.innerHTML=h;b.onclick=f;P.appendChild(b);return b};
  pages.forEach((p,i)=>mk((p.t||'')+`<b>${fa(i+1)}</b>`,()=>go(i),i==cur).style.background=p.c||'#fff');
- mk('ذخیره',saveMenu).classList.add('save');
- mk('＋',()=>newPage()).setAttribute('aria-label','صفحهٔ جدید');
- if(pages.length>1)mk('حذف',()=>{if(!pBusy&&confirm('این صفحه حذف شود؟')){pages.splice(cur,1);open_(Math.min(cur,pages.length-1))}}).style.color='#c62828'}
+ mk(ico('M5 3h12l3 3v15H4V3zM8 3v6h8V3M8 21v-7h8v7')+'ذخیره',saveMenu).classList.add('save');
+ mk(ico('M12 5v14M5 12h14')+'جدید',()=>newPage()).setAttribute('aria-label','صفحهٔ جدید');
+ if(pages.length>1)mk(ico('M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13')+'حذف',()=>{if(!pBusy)askSave('حذف صفحه',()=>{pages.splice(cur,1);open_(Math.min(cur,pages.length-1))})}).style.color='#c62828'}
 function open_(i){cur=i;const p=pages[i];sel=null;pdfSt=p.pdf||null;hist=[];hi=-1;VP=p.vp||[W,H];load(p.j||pack({o:[],bg:['#fff','','']}));layout();pdfUI();commit()}
 function go(i){if(pBusy||i==cur)return;snap();open_(i)}
 function newPage(){if(pBusy)return;snap();pages.push({});open_(pages.length-1)}
@@ -1058,4 +1086,15 @@ navigator.storage?.persist?.();document.addEventListener('touchstart',()=>{},{pa
 navigator.serviceWorker?.ready.then(()=>setTimeout(async()=>{for(const u of Object.values(BF))try{await fetch(u)}catch(e){}},6000));
 layout();
 try{penUI();const q=indexedDB.open('smartboard-jalal',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onerror=()=>start();q.onsuccess=async()=>{db=q.result;await loadFonts();await loadHidden();const g=db.transaction('k').objectStore('k').get('s');g.onsuccess=()=>start(g.result);g.onerror=()=>start()}}catch(e){start()}
+
+function askSave(title,then){const d=dlg(`<b>${title}</b><div>پیش از ادامه، درس ذخیره شود؟</div><input class="nm" type="text" placeholder="نام درس" style="font:inherit;padding:10px;border:1px solid #bbb;border-radius:10px;-webkit-user-select:text;user-select:text"><button class="b s ok" style="background:#2e7d32;color:#fff">ذخیرهٔ درس</button><button class="b s skip">صرف‌نظر</button><button class="b s back">بازگشت</button>`),q=c=>d.querySelector(c);
+ q('.nm').value=curLesson?curLesson.name:'';q('.back').onclick=()=>d.remove();q('.skip').onclick=()=>{d.remove();then()};
+ q('.ok').onclick=async()=>{const name=q('.nm').value.trim();if(!name)return toast('نام درس را بنویسید');if(!db||pBusy)return toast('ذخیره ممکن نیست');snap();
+  const ps=pages.map(p=>mapPage(p,expand)),bufs={};ps.forEach(p=>{if(p.pdf)bufs[p.pdf.key]=pbuf[p.pdf.key]});
+  try{const key=curLesson&&curLesson.name==name?curLesson.key:'L:'+Date.now();await req(st_('readwrite').put({name,pages:ps,bufs,uid},key));curLesson={key,name};d.remove();toast('درس ذخیره شد');then()}catch(e){toast('ذخیره نشد')}}}
+addEventListener('beforeunload',e=>{if(objs.length){e.preventDefault();e.returnValue=''}});
+/* آیکون خودکار دکمه‌ها */
+const DI=[[/حذف|پاک/,'M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13'],[/کپی/,'M9 9h11v11H9zM5 15H4V4h11v1'],[/ذخیره|PNG|دانلود/,'M12 3v11M8 10l4 4 4-4M5 16v4h14v-4'],[/لغو|بستن|خاموش$/,'M6 6l12 12M18 6L6 18'],[/ویرایش/,'M4 20l4-1L20 7l-3-3L5 16z'],[/بزرگ‌تر/,'M10 4a6 6 0 100 12 6 6 0 000-12zM15 15l5 5M7 10h6M10 7v6'],[/کوچک‌تر/,'M10 4a6 6 0 100 12 6 6 0 000-12zM15 15l5 5M7 10h6'],[/انتخاب/,'M5 3l14 9-7 1-3 7z'],[/باز کردن|درس/,'M3 6h6l2 2h10v11H3z'],[/نصب/,'M12 3v11M8 10l4 4 4-4M5 20h14'],[/ستونی|دایره|خطی|نقطه|درختی|ذهنی/,'M4 4v16h16M8 17v-5M12 17V8M16 17v-8'],[/وسط|صاف|تراز/,'M4 6h16M7 12h10M4 18h16'],[/گرد|نئونی|تخت|پیکانی|هایلایت|مرتب/,'M4 20l4-1L20 7l-3-3L5 16z'],[/.*نمایش بزرگ/,'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5']];
+function deco(){document.querySelectorAll('.b.s,.psb:not([data-t]),#xt').forEach(b=>{if(b.querySelector('svg')||b.closest('#menu .icons'))return;const m=DI.find(([r])=>r.test(b.textContent));if(m)b.insertAdjacentHTML('afterbegin',ico(m[1]))})}
+new MutationObserver(deco).observe(document.body,{childList:true,subtree:true});deco();spOverlay();
 </script></body></html>
