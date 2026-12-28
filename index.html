@@ -1238,7 +1238,8 @@ const nav=()=>{if(!history.state?.b)history.pushState({b:1},'')};nav();addEventL
 addEventListener('popstate',()=>{if(closeTop())return nav();toast('برای خروج دوباره دکمهٔ برگشت را بزنید');setTimeout(nav,2200)});
 Object.assign(DIC,{'افزودن':'Add','ثبت':'OK','عدد خانه':'Cell number','عدد دیجیتال':'Digital number','ویرایش عدد':'Edit number','برای خروج دوباره دکمهٔ برگشت را بزنید':'Press back again to exit'});
 </script>
-<dialog id="lic" style="box-sizing:border-box;width:min(92vw,460px);max-height:92vh;border:0;border-radius:16px;padding:20px;font:inherit;line-height:1.8;background:#fff;color:#222;-webkit-user-select:text;user-select:text"></dialog>
+<style>#lic input,#lic textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}</style>
+<dialog id="lic" oncontextmenu="event.stopPropagation()" style="box-sizing:border-box;width:min(92vw,460px);max-height:92vh;border:0;border-radius:16px;padding:20px;font:inherit;line-height:1.8;background:#fff;color:#222;-webkit-user-select:text;user-select:text"></dialog>
 <script>
 /* ---------- license ---------- */
 const LIC_PUB={kty:"EC",crv:"P-256",x:"4cN54SR0HeFTjJ4VHapwFSmf3UeDwNrwRafGk6ggwUY",y:"lky4-8UvxgkFFwXeAhIC9r3medo_4ThYdEFVG3c-_JY"}; /* کلید عمومی */
@@ -1249,15 +1250,21 @@ if(LIC_PUB){const d=$('#lic'),T=(f,e)=>EN_?e:f,get=k=>{try{return localStorage.g
   if(!await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},k,un(b),new TextEncoder().encode(a)))return null;const p=JSON.parse(new TextDecoder().decode(un(a)));return p.id===id?p:null}catch(e){return null}}
  const state=p=>{const now=Date.now();if(now<Math.max(+get('lic.seen')||0,p.iat)-6e5)return T('تاریخ یا ساعت دستگاه نادرست است.','Device date or time is wrong.');if(p.exp&&now>p.exp)return T('مهلت لایسنس تمام شده است.','License has expired.');put('lic.seen',Math.max(now,+get('lic.seen')||0));return ''};
  const info=p=>T('لایسنس: ','Licensed to: ')+p.n+T(' | صدور: ',' | Issued: ')+p.j+T(' | اعتبار: ',' | Valid until: ')+(p.exp?new Date(p.exp).toLocaleString('fa-IR-u-ca-persian',{dateStyle:'short',timeStyle:'short'}):T('نامحدود','Unlimited'));
- const line=document.createElement('small');line.style.display='block';$('#llist').after(line);
- const renew=document.createElement('button');renew.className='b s';renew.textContent=T('تمدید لایسنس','Renew license');renew.onclick=()=>lock('',1);line.after(renew);let warned;
- function lock(msg,opt){if(d.open)return;d.innerHTML=`<b>${T('فعال‌سازی برنامه','Activate the app')}</b><p class="m" role="alert"></p><div>${T('شناسه نصب شما:','Your installation ID:')}</div><div dir="ltr" style="font-size:1.3em">${id}</div><button class="b s c">${T('کپی شناسه','Copy ID')}</button><textarea dir="ltr" rows="5" placeholder="${T('کد لایسنس','License code')}" style="box-sizing:border-box;width:100%;margin:8px 0"></textarea><button class="b s ok">${T('فعال‌سازی','Activate')}</button>${opt?`<button class="b s no">${T('بستن','Close')}</button>`:''}`;if(opt)d.querySelector('.no').onclick=()=>d.close();
+ const line=document.createElement('small');line.style.display='block';const acc=document.createElement('details'),sum=document.createElement('summary'),who=document.createElement('div'),edit=document.createElement('button');
+ sum.textContent=T('حساب کاربری','Account');sum.style.cssText='cursor:pointer;padding:10px 0;font-weight:bold';edit.className='b s';edit.textContent=T('تغییر نام کاربری','Change username');edit.onclick=()=>askName(1);
+ const showName=()=>who.textContent=T('نام کاربری: ','Username: ')+(get('lic.user')||'—');showName();$('#llist').after(acc);
+ const renew=document.createElement('button');renew.className='b s';renew.textContent=T('تمدید لایسنس','Renew license');renew.onclick=()=>lock('',1);acc.append(sum,who,line,edit,renew);let warned;
+ function lock(msg,opt){if(d.open)return;d.innerHTML=`<b>${T('فعال‌سازی برنامه','Activate the app')}</b><p class="m" role="alert"></p><div>${T('شناسه نصب شما:','Your installation ID:')}</div><div dir="ltr" style="font-size:1.3em">${id}</div><button class="b s c">${T('کپی شناسه','Copy ID')}</button><textarea dir="ltr" rows="5" placeholder="${T('کد لایسنس','License code')}" style="box-sizing:border-box;width:100%;margin:8px 0"></textarea><button class="b s pst">${T('جاگذاری','Paste')}</button><button class="b s ok">${T('فعال‌سازی','Activate')}</button>${opt?`<button class="b s no">${T('بستن','Close')}</button>`:''}`;if(opt)d.querySelector('.no').onclick=()=>d.close();
   const q=c=>d.querySelector(c);q('.m').textContent=msg;q('.c').onclick=()=>navigator.clipboard?.writeText(id);
+  q('.pst').onclick=async()=>{try{q('textarea').value=(await navigator.clipboard.readText()).trim()}catch(e){q('textarea').focus();q('.m').textContent=T('روی کادر نگه دارید و «جاگذاری» را بزنید.','Press and hold the box, then tap Paste.')}};
   q('.ok').onclick=async()=>{const code=q('textarea').value,p=await read(code);if(!p)return q('.m').textContent=T('کد لایسنس برای این دستگاه معتبر نیست.','This code is not valid for this device.');
    if(p.exp&&Date.now()>p.exp)return q('.m').textContent=T('مهلت این کد تمام شده است.','This code has expired.');
    if(p.iat>(+get('lic.iat')||0)){put('lic.iat',p.iat);put('lic.seen',p.iat)}const m=state(p);if(m)return q('.m').textContent=m;put('lic.code',code);line.textContent=info(p);d.close()};
   d.showModal()}
+ function askName(opt){if(d.open)return;d.innerHTML=`<b>${T('نام کاربری خود را وارد کنید','Choose a username')}</b><p class="m" role="alert"></p><input maxlength="40" style="box-sizing:border-box;width:100%;padding:10px;font:inherit;border:1px solid #bbb;border-radius:10px;margin-bottom:8px"><button class="b s ok">${T('ذخیره','Save')}</button>${opt?`<button class="b s no">${T('بستن','Close')}</button>`:''}`;
+  const q=c=>d.querySelector(c);q('input').value=get('lic.user')||'';if(opt)q('.no').onclick=()=>d.close();
+  q('.ok').onclick=()=>{const n=q('input').value.trim();if(!n)return q('.m').textContent=T('نام کاربری را بنویسید.','Enter a username.');put('lic.user',n);showName();d.close()};d.showModal()}
  d.oncancel=e=>e.preventDefault();
- let busy;async function check(){if(busy)return;busy=1;const p=await read(get('lic.code')||'');busy=0;const m=p?state(p):'';if(p)line.textContent=info(p);if(!p||m)return lock(m);const n=Math.ceil((p.exp-Date.now())/864e5);if(p.exp&&n<=7&&!warned){warned=1;toast(T('روزهای باقی‌ماندهٔ لایسنس: '+fa(n),'License days left: '+n))}}
+ let busy;async function check(){if(busy)return;busy=1;const p=await read(get('lic.code')||'');busy=0;const m=p?state(p):'';if(p)line.textContent=info(p);if(!p||m)return lock(m);if(!get('lic.user'))return askName();const n=Math.ceil((p.exp-Date.now())/864e5);if(p.exp&&n<=7&&!warned){warned=1;toast(T('روزهای باقی‌ماندهٔ لایسنس: '+fa(n),'License days left: '+n))}}
  d.onclose=check;check();setInterval(check,30000);addEventListener('visibilitychange',()=>{if(!document.hidden)check()})}
 </script></body></html>
