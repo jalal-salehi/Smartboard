@@ -144,9 +144,6 @@ body.dr #vkf{right:auto!important;left:0;border-radius:0 12px 12px 0!important}
 button,select,label,input,.sw{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #tool header button{width:34px;height:34px}body:has(#ctx:not([hidden]):not(:empty)) #ins,body:has(#tool) #ins{display:none!important}
 .np{direction:ltr;font:700 30px system-ui;background:#102027;color:#7dffa0;border-radius:10px;padding:8px;text-align:center}.npk{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;direction:ltr}.npk .b{font-size:20px;min-height:44px}
-#lic{position:fixed;inset:0;z-index:90;background:linear-gradient(135deg,#4527a0,#7c4dff);overflow:auto;padding:16px 12px calc(16px + var(--vkh,0px));display:flex}#lic>div{margin:auto;background:#fff;color:#222;border-radius:18px;padding:16px;width:100%;max-width:380px;display:flex;flex-direction:column;gap:8px;text-align:center}
-#lic input,#lic textarea{font:inherit;padding:10px;border:1px solid #b39ddb;border-radius:10px;width:100%;-webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default}#lic output{font:700 20px monospace;-webkit-user-select:text;user-select:text}#lic .er{color:#c62828;margin:0}#lic h3{margin:0}
-#fbar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}#fbar .on{background:#7c4dff;color:#fff}#fbar .acc{flex-basis:100%}#llist select{font:inherit;max-width:110px}.inf p{display:flex;justify-content:space-between;gap:8px;margin:4px 0}
 </style></head><body oncontextmenu="return false">
 <div id="bgl"></div><div id="stage"></div>
 <svg id="board" xmlns="http://www.w3.org/2000/svg"><g id="objs"></g><path id="live" fill="none" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/><g id="ov"></g><g id="lens"></g></svg><div id="ptr"></div>
@@ -624,7 +621,6 @@ body.vk-on div[style*="position:fixed"][style*="overflow"],body.vk-on .ov>div{pa
     document.documentElement.style.setProperty('--vkh',vk.offsetHeight+'px')};
   const sync=()=>{const on=!!ST.el&&ST.pref=='app'&&ST.open;vk.hidden=!on;fb.hidden=!ST.el||on;document.body.classList.toggle('vk-on',on);if(on){draw();setTimeout(()=>ST.el&&ST.el.scrollIntoView?.({block:'center'}),150)}else document.documentElement.style.setProperty('--vkh','0px')};
   const hide=()=>{ST.open=false;sync()},setPref=p=>{ST.pref=p;ST.open=true;try{localStorage.vkp=p}catch(e){}const el=ST.el;if(el){el.inputMode=p=='app'?'none':'text';el.blur();el.focus()}sync()};
-  window.kbPref=setPref;
   window.kbClose=()=>{const e=ST.el;ST.open=false;sync();ST.el=null;e?.blur();sync()};
   fb.onmousedown=e=>e.preventDefault();fb.onclick=()=>setPref('app');
   addEventListener('focusin',e=>{if(!isT(e.target))return;ST.el=e.target;if(ST.pref=='app'&&e.target.inputMode!='none'){e.target.inputMode='none';e.target.blur();e.target.focus();return}if(ST.pref=='sys')e.target.inputMode='text';ST.open=ST.open||ST.pref!='sys';sync()});
@@ -1123,9 +1119,9 @@ const req=r=>new Promise((res,rej)=>{r.onsuccess=()=>res(r.result);r.onerror=()=
 const mapPage=(p,f)=>({...p,j:p.j&&f(p.j),pdf:p.pdf&&{...p.pdf,ann:Object.fromEntries(Object.entries(p.pdf.ann).map(([k,a])=>[k,{...a,j:f(a.j)}]))}});
 const expand=j=>JSON.stringify(unpack(j)),shrink=j=>pack(JSON.parse(j));
 async function openLib(){lcur();if(!db)return toast('ذخیره‌سازی در این مرورگر در دسترس نیست');$('#lib').hidden=false;const box=$('#llist');box.innerHTML='';
- const keys=(await req(st_('readonly').getAllKeys())).filter(k=>String(k).startsWith('L:')).reverse();if(!keys.length)box.textContent='هنوز درسی ذخیره نکرده‌اید.';else box.textContent='';
- for(const k of keys){const l=await req(st_('readonly').get(k)),row=document.createElement('div');row.className='it';row.dataset.k=k;const n=document.createElement('span');n.textContent=l.name;row.appendChild(n);
-  [['باز کردن',()=>openLesson(l,k)],['حذف',async()=>{if(confirm('درس «'+l.name+'» حذف شود؟')){if(curLesson&&curLesson.key==k)curLesson=null;await req(st_('readwrite').delete(k));openLib()}}]].forEach(([t,f])=>{const b=document.createElement('button');b.className='b s';b.textContent=t;b.onclick=f;row.appendChild(b)});box.appendChild(row)}libFolders()}
+ const keys=(await req(st_('readonly').getAllKeys())).filter(k=>String(k).startsWith('L:')).reverse();if(!keys.length)box.textContent='هنوز درسی ذخیره نکرده‌اید.';
+ for(const k of keys){const l=await req(st_('readonly').get(k)),row=document.createElement('div');row.className='it';const n=document.createElement('span');n.textContent=l.name;row.appendChild(n);
+  [['باز کردن',()=>openLesson(l,k)],['حذف',async()=>{if(confirm('درس «'+l.name+'» حذف شود؟')){if(curLesson&&curLesson.key==k)curLesson=null;await req(st_('readwrite').delete(k));openLib()}}]].forEach(([t,f])=>{const b=document.createElement('button');b.className='b s';b.textContent=t;b.onclick=f;row.appendChild(b)});box.appendChild(row)}}
 var curLesson=null;
 const lcur=()=>{const b=$('#lcur');b.hidden=!curLesson;if(curLesson)b.querySelector('b').textContent=(EN_?'Current lesson: ':'درس فعلی: ')+curLesson.name+' — '+(EN_?'page ':'صفحهٔ ')+(EN_?cur+1:fa(cur+1))};
 async function lessonUpdate(only){if(!curLesson||pBusy)return toast(EN_?'No lesson is open':'درسی باز نیست؛ اول یک درس را باز یا ذخیره کنید');snap();
@@ -1218,11 +1214,11 @@ if(EN_){const fix=()=>document.querySelectorAll('option').forEach(o=>{if(/^(تق
 function numPad(title,val,extra,ok,done){let q=String(val);const d=dlg(`<b>${title}</b><output class="np"></output><div class="npk">${[1,2,3,4,5,6,7,8,9,extra[0],0,'⌫'].map(k=>`<button class="b s" data-k="${k}">${k==='⌫'||k===':'||k==='-'?k:dgt(k)}</button>`).join('')}${extra[1]?`<button class="b s" data-k="${extra[1]}">${extra[1]}</button>`:''}</div><button class="b s ok" style="background:#2e7d32;color:#fff">${ok}</button><button class="b s no">لغو</button>`),o=d.querySelector('output'),show=()=>o.textContent=dgt(q)||'—';show();
  d.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k=='⌫')q=q.slice(0,-1);else if(q.length<12)q+=k;show()});d.querySelector('.no').onclick=()=>d.remove();d.querySelector('.ok').onclick=()=>{d.remove();if(q)done(q)}}
 /* دکمهٔ برگشت */
-function closeTop(){if($('#lic')){window.kbClose?.();return false}const vk=$('#vk');if(!$('#tm').hidden){window.kbClose?.();$($('#tt').value.trim()?'#tok':'#tcx').click();return true}if(vk&&!vk.hidden){window.kbClose?.();return true}
- const ov=[...document.body.children].reverse().find(e=>{if(e.id=='board'||!e.checkVisibility())return false;const c=getComputedStyle(e),r=e.getBoundingClientRect();return e.id!='lic'&&c.position=='fixed'&&c.pointerEvents!='none'&&r.width>=innerWidth*.9&&r.height>=innerHeight*.9&&e.contains(document.elementFromPoint(innerWidth/2,innerHeight/2))&&(e.classList.contains('ov')||+c.zIndex>=20)});
+function closeTop(){const vk=$('#vk');if(!$('#tm').hidden){window.kbClose?.();$($('#tt').value.trim()?'#tok':'#tcx').click();return true}if(vk&&!vk.hidden){window.kbClose?.();return true}
+ const ov=[...document.body.children].reverse().find(e=>{if(e.id=='board'||!e.checkVisibility())return false;const c=getComputedStyle(e),r=e.getBoundingClientRect();return c.position=='fixed'&&c.pointerEvents!='none'&&r.width>=innerWidth*.9&&r.height>=innerHeight*.9&&e.contains(document.elementFromPoint(innerWidth/2,innerHeight/2))&&(e.classList.contains('ov')||+c.zIndex>=20)});
  if(ov){if(ov.id=='tm')$($('#tt').value.trim()?'#tok':'#tcx').click();else if(ov.classList.contains('ov'))ov.hidden=true;else ov.remove();return true}
  if($('#tool')){$('#tool').remove();return true}if(!menu.hidden){hideMenu();return true}if(sel!=null){select(null);return true}return false}
 const nav=()=>{if(!history.state?.b)history.pushState({b:1},'')};nav();addEventListener('pointerdown',nav,true);
 addEventListener('popstate',()=>{if(closeTop())return nav();toast('برای خروج دوباره دکمهٔ برگشت را بزنید');setTimeout(nav,2200)});
 Object.assign(DIC,{'افزودن':'Add','ثبت':'OK','عدد خانه':'Cell number','عدد دیجیتال':'Digital number','ویرایش عدد':'Edit number','برای خروج دوباره دکمهٔ برگشت را بزنید':'Press back again to exit'});
-</script><script src="license.js"></script></body></html>
+</script></body></html>
