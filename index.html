@@ -144,6 +144,9 @@ body.dr #vkf{right:auto!important;left:0;border-radius:0 12px 12px 0!important}
 button,select,label,input,.sw{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #tool header button{width:34px;height:34px}body:has(#ctx:not([hidden]):not(:empty)) #ins,body:has(#tool) #ins{display:none!important}
 .np{direction:ltr;font:700 30px system-ui;background:#102027;color:#7dffa0;border-radius:10px;padding:8px;text-align:center}.npk{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;direction:ltr}.npk .b{font-size:20px;min-height:44px}
+#lic{position:fixed;inset:0;z-index:90;background:linear-gradient(135deg,#4527a0,#7c4dff);overflow:auto;padding:16px 12px calc(16px + var(--vkh,0px));display:flex}#lic>div{margin:auto;background:#fff;color:#222;border-radius:18px;padding:16px;width:100%;max-width:380px;display:flex;flex-direction:column;gap:8px;text-align:center}
+#lic input,#lic textarea{font:inherit;padding:10px;border:1px solid #b39ddb;border-radius:10px;width:100%;-webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default}#lic output{font:700 20px monospace;-webkit-user-select:text;user-select:text}#lic .er{color:#c62828;margin:0}#lic h3{margin:0}
+#fbar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}#fbar .on{background:#7c4dff;color:#fff}#fbar .acc{flex-basis:100%}#llist select{font:inherit;max-width:110px}.inf p{display:flex;justify-content:space-between;gap:8px;margin:4px 0}
 </style></head><body oncontextmenu="return false">
 <div id="bgl"></div><div id="stage"></div>
 <svg id="board" xmlns="http://www.w3.org/2000/svg"><g id="objs"></g><path id="live" fill="none" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/><g id="ov"></g><g id="lens"></g></svg><div id="ptr"></div>
@@ -621,6 +624,7 @@ body.vk-on div[style*="position:fixed"][style*="overflow"],body.vk-on .ov>div{pa
     document.documentElement.style.setProperty('--vkh',vk.offsetHeight+'px')};
   const sync=()=>{const on=!!ST.el&&ST.pref=='app'&&ST.open;vk.hidden=!on;fb.hidden=!ST.el||on;document.body.classList.toggle('vk-on',on);if(on){draw();setTimeout(()=>ST.el&&ST.el.scrollIntoView?.({block:'center'}),150)}else document.documentElement.style.setProperty('--vkh','0px')};
   const hide=()=>{ST.open=false;sync()},setPref=p=>{ST.pref=p;ST.open=true;try{localStorage.vkp=p}catch(e){}const el=ST.el;if(el){el.inputMode=p=='app'?'none':'text';el.blur();el.focus()}sync()};
+  window.kbPref=setPref;
   window.kbClose=()=>{const e=ST.el;ST.open=false;sync();ST.el=null;e?.blur();sync()};
   fb.onmousedown=e=>e.preventDefault();fb.onclick=()=>setPref('app');
   addEventListener('focusin',e=>{if(!isT(e.target))return;ST.el=e.target;if(ST.pref=='app'&&e.target.inputMode!='none'){e.target.inputMode='none';e.target.blur();e.target.focus();return}if(ST.pref=='sys')e.target.inputMode='text';ST.open=ST.open||ST.pref!='sys';sync()});
@@ -1118,26 +1122,10 @@ const st_=m=>db.transaction('k',m).objectStore('k');
 const req=r=>new Promise((res,rej)=>{r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
 const mapPage=(p,f)=>({...p,j:p.j&&f(p.j),pdf:p.pdf&&{...p.pdf,ann:Object.fromEntries(Object.entries(p.pdf.ann).map(([k,a])=>[k,{...a,j:f(a.j)}]))}});
 const expand=j=>JSON.stringify(unpack(j)),shrink=j=>pack(JSON.parse(j));
-const openF=new Set();
-const folders=async()=>(await req(st_('readonly').get('F')))||[];
-const putF=f=>req(st_('readwrite').put(f,'F'));
-async function openLib(){lcur();if(!db)return toast('ذخیره‌سازی در این مرورگر در دسترس نیست');$('#lib').hidden=false;const box=$('#llist'),T=(f,e)=>EN_?e:f,out=document.createDocumentFragment();
- const keys=(await req(st_('readonly').getAllKeys())).filter(k=>String(k).startsWith('L:')).reverse(),ls=[];for(const k of keys)ls.push([k,await req(st_('readonly').get(k))]);
- const fs=await folders();ls.forEach(([,l])=>{if(l.folder&&!fs.includes(l.folder))fs.push(l.folder)});
- const btn=(p,t,f)=>{const b=document.createElement('button');b.className='b s';b.textContent=t;b.onclick=f;p.appendChild(b)};
- const ask=old=>{const n=(prompt(T('نام پوشه','Folder name'),old)||'').trim();if(n&&n!=old&&fs.includes(n)){toast(T('پوشه‌ای با این نام هست','Folder already exists'));return ''}return n==old?'':n};
- const setF=async(k,l,f)=>req(st_('readwrite').put({...l,folder:f},k));
- btn(out,T('پوشهٔ جدید','New folder'),async()=>{const n=ask('');if(n){await putF([...fs,n]);openF.add(n);openLib()}});
- const row=(k,l,p)=>{const r=document.createElement('div');r.className='it';const n=document.createElement('span');n.textContent=l.name;r.appendChild(n);
-  if(fs.length){const m=document.createElement('select');m.style.cssText='font:inherit;padding:6px;border-radius:8px;max-width:8em';m.setAttribute('aria-label',T('انتقال به پوشه','Move to folder'));[T('بدون پوشه','No folder'),...fs].forEach((t,i)=>m.add(new Option(t,i?t:'')));m.value=l.folder||'';m.onchange=async()=>{await setF(k,l,m.value);openF.add(m.value);openLib()};r.appendChild(m)}
-  btn(r,'باز کردن',()=>openLesson(l,k));btn(r,'حذف',async()=>{if(confirm('درس «'+l.name+'» حذف شود؟')){if(curLesson&&curLesson.key==k)curLesson=null;await req(st_('readwrite').delete(k));openLib()}});p.appendChild(r)};
- fs.forEach(f=>{const d=document.createElement('details'),h=document.createElement('summary'),inF=ls.filter(([,l])=>l.folder==f);d.open=openF.has(f);d.ontoggle=()=>d.open?openF.add(f):openF.delete(f);h.style.cssText='cursor:pointer;padding:10px 0;font-weight:bold';h.textContent='📁 '+f+' ('+(EN_?inF.length:fa(inF.length))+')';d.appendChild(h);
-  btn(d,T('تغییر نام پوشه','Rename folder'),async()=>{const n=ask(f);if(!n)return;for(const [k,l] of inF)await setF(k,l,n);await putF(fs.map(x=>x==f?n:x));openF.add(n);openLib()});
-  btn(d,T('حذف پوشه','Delete folder'),async()=>{if(!confirm(T('پوشه حذف شود؟ درس‌های آن پاک نمی‌شوند.','Delete folder? Its lessons are kept.')))return;for(const [k,l] of inF)await setF(k,l,'');await putF(fs.filter(x=>x!=f));openLib()});
-  inF.forEach(([k,l])=>row(k,l,d));out.appendChild(d)});
- ls.filter(([,l])=>!l.folder).forEach(([k,l])=>row(k,l,out));
- if(!ls.length){const e=document.createElement('div');e.textContent=T('هنوز درسی ذخیره نکرده‌اید.','No saved lessons yet.');out.appendChild(e)}
- box.replaceChildren(out)}
+async function openLib(){lcur();if(!db)return toast('ذخیره‌سازی در این مرورگر در دسترس نیست');$('#lib').hidden=false;const box=$('#llist');box.innerHTML='';
+ const keys=(await req(st_('readonly').getAllKeys())).filter(k=>String(k).startsWith('L:')).reverse();if(!keys.length)box.textContent='هنوز درسی ذخیره نکرده‌اید.';else box.textContent='';
+ for(const k of keys){const l=await req(st_('readonly').get(k)),row=document.createElement('div');row.className='it';row.dataset.k=k;const n=document.createElement('span');n.textContent=l.name;row.appendChild(n);
+  [['باز کردن',()=>openLesson(l,k)],['حذف',async()=>{if(confirm('درس «'+l.name+'» حذف شود؟')){if(curLesson&&curLesson.key==k)curLesson=null;await req(st_('readwrite').delete(k));openLib()}}]].forEach(([t,f])=>{const b=document.createElement('button');b.className='b s';b.textContent=t;b.onclick=f;row.appendChild(b)});box.appendChild(row)}libFolders()}
 var curLesson=null;
 const lcur=()=>{const b=$('#lcur');b.hidden=!curLesson;if(curLesson)b.querySelector('b').textContent=(EN_?'Current lesson: ':'درس فعلی: ')+curLesson.name+' — '+(EN_?'page ':'صفحهٔ ')+(EN_?cur+1:fa(cur+1))};
 async function lessonUpdate(only){if(!curLesson||pBusy)return toast(EN_?'No lesson is open':'درسی باز نیست؛ اول یک درس را باز یا ذخیره کنید');snap();
@@ -1171,7 +1159,7 @@ function askSave(title,then){const d=dlg(`<b>${title}</b><div>پیش از ادا
  q('.nm').value=curLesson?curLesson.name:'';q('.back').onclick=()=>d.remove();q('.skip').onclick=()=>{d.remove();then()};
  q('.ok').onclick=async()=>{const name=q('.nm').value.trim();if(!name)return toast('نام درس را بنویسید');if(!db||pBusy)return toast('ذخیره ممکن نیست');snap();
   const ps=pages.map(p=>mapPage(p,expand)),bufs={};ps.forEach(p=>{if(p.pdf)bufs[p.pdf.key]=pbuf[p.pdf.key]});
-  try{const key=curLesson&&curLesson.name==name?curLesson.key:'L:'+Date.now();const old=await req(st_('readonly').get(key));await req(st_('readwrite').put({name,pages:ps,bufs,uid,folder:old?.folder},key));curLesson={key,name};d.remove();toast('درس ذخیره شد');then()}catch(e){toast('ذخیره نشد')}}}
+  try{const key=curLesson&&curLesson.name==name?curLesson.key:'L:'+Date.now();await req(st_('readwrite').put({name,pages:ps,bufs,uid},key));curLesson={key,name};d.remove();toast('درس ذخیره شد');then()}catch(e){toast('ذخیره نشد')}}}
 addEventListener('beforeunload',e=>{if(objs.length&&!reloading){e.preventDefault();e.returnValue=''}});
 /* آیکون خودکار دکمه‌ها */
 const DI=[[/حذف|پاک/,'M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13'],[/کپی/,'M9 9h11v11H9zM5 15H4V4h11v1'],[/ذخیره|PNG|دانلود/,'M12 3v11M8 10l4 4 4-4M5 16v4h14v-4'],[/لغو|بستن|خاموش$/,'M6 6l12 12M18 6L6 18'],[/ویرایش/,'M4 20l4-1L20 7l-3-3L5 16z'],[/بزرگ‌تر/,'M10 4a6 6 0 100 12 6 6 0 000-12zM15 15l5 5M7 10h6M10 7v6'],[/کوچک‌تر/,'M10 4a6 6 0 100 12 6 6 0 000-12zM15 15l5 5M7 10h6'],[/انتخاب/,'M5 3l14 9-7 1-3 7z'],[/باز کردن|درس/,'M3 6h6l2 2h10v11H3z'],[/نصب/,'M12 3v11M8 10l4 4 4-4M5 20h14'],[/دایره/,'M12 4a8 8 0 100 16 8 8 0 000-16z'],[/ستونی|خطی|نقطه|درختی|ذهنی/,'M4 4v16h16M8 17v-5M12 17V8M16 17v-8'],[/وسط|صاف|تراز/,'M4 6h16M7 12h10M4 18h16'],[/.*نمایش بزرگ/,'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5']];
@@ -1230,41 +1218,11 @@ if(EN_){const fix=()=>document.querySelectorAll('option').forEach(o=>{if(/^(تق
 function numPad(title,val,extra,ok,done){let q=String(val);const d=dlg(`<b>${title}</b><output class="np"></output><div class="npk">${[1,2,3,4,5,6,7,8,9,extra[0],0,'⌫'].map(k=>`<button class="b s" data-k="${k}">${k==='⌫'||k===':'||k==='-'?k:dgt(k)}</button>`).join('')}${extra[1]?`<button class="b s" data-k="${extra[1]}">${extra[1]}</button>`:''}</div><button class="b s ok" style="background:#2e7d32;color:#fff">${ok}</button><button class="b s no">لغو</button>`),o=d.querySelector('output'),show=()=>o.textContent=dgt(q)||'—';show();
  d.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k=='⌫')q=q.slice(0,-1);else if(q.length<12)q+=k;show()});d.querySelector('.no').onclick=()=>d.remove();d.querySelector('.ok').onclick=()=>{d.remove();if(q)done(q)}}
 /* دکمهٔ برگشت */
-function closeTop(){const vk=$('#vk');if(!$('#tm').hidden){window.kbClose?.();$($('#tt').value.trim()?'#tok':'#tcx').click();return true}if(vk&&!vk.hidden){window.kbClose?.();return true}
- const ov=[...document.body.children].reverse().find(e=>{if(e.id=='board'||e.id=='lic'||!e.checkVisibility())return false;const c=getComputedStyle(e),r=e.getBoundingClientRect();return c.position=='fixed'&&c.pointerEvents!='none'&&r.width>=innerWidth*.9&&r.height>=innerHeight*.9&&e.contains(document.elementFromPoint(innerWidth/2,innerHeight/2))&&(e.classList.contains('ov')||+c.zIndex>=20)});
+function closeTop(){if($('#lic')){window.kbClose?.();return false}const vk=$('#vk');if(!$('#tm').hidden){window.kbClose?.();$($('#tt').value.trim()?'#tok':'#tcx').click();return true}if(vk&&!vk.hidden){window.kbClose?.();return true}
+ const ov=[...document.body.children].reverse().find(e=>{if(e.id=='board'||!e.checkVisibility())return false;const c=getComputedStyle(e),r=e.getBoundingClientRect();return e.id!='lic'&&c.position=='fixed'&&c.pointerEvents!='none'&&r.width>=innerWidth*.9&&r.height>=innerHeight*.9&&e.contains(document.elementFromPoint(innerWidth/2,innerHeight/2))&&(e.classList.contains('ov')||+c.zIndex>=20)});
  if(ov){if(ov.id=='tm')$($('#tt').value.trim()?'#tok':'#tcx').click();else if(ov.classList.contains('ov'))ov.hidden=true;else ov.remove();return true}
  if($('#tool')){$('#tool').remove();return true}if(!menu.hidden){hideMenu();return true}if(sel!=null){select(null);return true}return false}
 const nav=()=>{if(!history.state?.b)history.pushState({b:1},'')};nav();addEventListener('pointerdown',nav,true);
 addEventListener('popstate',()=>{if(closeTop())return nav();toast('برای خروج دوباره دکمهٔ برگشت را بزنید');setTimeout(nav,2200)});
 Object.assign(DIC,{'افزودن':'Add','ثبت':'OK','عدد خانه':'Cell number','عدد دیجیتال':'Digital number','ویرایش عدد':'Edit number','برای خروج دوباره دکمهٔ برگشت را بزنید':'Press back again to exit'});
-</script>
-<style>#lic input,#lic textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}</style>
-<dialog id="lic" oncontextmenu="event.stopPropagation()" style="box-sizing:border-box;width:min(92vw,460px);max-height:92vh;border:0;border-radius:16px;padding:20px;font:inherit;line-height:1.8;background:#fff;color:#222;-webkit-user-select:text;user-select:text"></dialog>
-<script>
-/* ---------- license ---------- */
-const LIC_PUB={kty:"EC",crv:"P-256",x:"4cN54SR0HeFTjJ4VHapwFSmf3UeDwNrwRafGk6ggwUY",y:"lky4-8UvxgkFFwXeAhIC9r3medo_4ThYdEFVG3c-_JY"}; /* کلید عمومی */
-if(LIC_PUB){const d=$('#lic'),T=(f,e)=>EN_?e:f,get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
- let id=get('lic.id');if(!id){id=[...crypto.getRandomValues(new Uint8Array(8))].map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase().match(/.{4}/g).join('-');put('lic.id',id)}
- const un=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
- async function read(code){try{const [a,b]=code.replace(/\s/g,'').split('.'),k=await crypto.subtle.importKey('jwk',LIC_PUB,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
-  if(!await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},k,un(b),new TextEncoder().encode(a)))return null;const p=JSON.parse(new TextDecoder().decode(un(a)));return p.id===id?p:null}catch(e){return null}}
- const state=p=>{const now=Date.now();if(now<Math.max(+get('lic.seen')||0,p.iat)-6e5)return T('تاریخ یا ساعت دستگاه نادرست است.','Device date or time is wrong.');if(p.exp&&now>p.exp)return T('مهلت لایسنس تمام شده است.','License has expired.');put('lic.seen',Math.max(now,+get('lic.seen')||0));return ''};
- const info=p=>T('لایسنس: ','Licensed to: ')+p.n+T(' | صدور: ',' | Issued: ')+p.j+T(' | اعتبار: ',' | Valid until: ')+(p.exp?new Date(p.exp).toLocaleString('fa-IR-u-ca-persian',{dateStyle:'short',timeStyle:'short'}):T('نامحدود','Unlimited'));
- const line=document.createElement('small');line.style.display='block';const acc=document.createElement('details'),sum=document.createElement('summary'),who=document.createElement('div'),edit=document.createElement('button');
- sum.textContent=T('حساب کاربری','Account');sum.style.cssText='cursor:pointer;padding:10px 0;font-weight:bold';edit.className='b s';edit.textContent=T('تغییر نام کاربری','Change username');edit.onclick=()=>askName(1);
- const showName=()=>who.textContent=T('نام کاربری: ','Username: ')+(get('lic.user')||'—');showName();$('#llist').after(acc);
- const renew=document.createElement('button');renew.className='b s';renew.textContent=T('تمدید لایسنس','Renew license');renew.onclick=()=>lock('',1);acc.append(sum,who,line,edit,renew);let warned;
- function lock(msg,opt){if(d.open)return;d.innerHTML=`<b>${T('فعال‌سازی برنامه','Activate the app')}</b><p class="m" role="alert"></p><div>${T('شناسه نصب شما:','Your installation ID:')}</div><div dir="ltr" style="font-size:1.3em">${id}</div><button class="b s c">${T('کپی شناسه','Copy ID')}</button><textarea dir="ltr" rows="5" placeholder="${T('کد لایسنس','License code')}" style="box-sizing:border-box;width:100%;margin:8px 0"></textarea><button class="b s pst">${T('جاگذاری','Paste')}</button><button class="b s ok">${T('فعال‌سازی','Activate')}</button>${opt?`<button class="b s no">${T('بستن','Close')}</button>`:''}`;if(opt)d.querySelector('.no').onclick=()=>d.close();
-  const q=c=>d.querySelector(c);q('.m').textContent=msg;q('.c').onclick=()=>navigator.clipboard?.writeText(id);
-  q('.pst').onclick=async()=>{try{q('textarea').value=(await navigator.clipboard.readText()).trim()}catch(e){q('textarea').focus();q('.m').textContent=T('روی کادر نگه دارید و «جاگذاری» را بزنید.','Press and hold the box, then tap Paste.')}};
-  q('.ok').onclick=async()=>{const code=q('textarea').value,p=await read(code);if(!p)return q('.m').textContent=T('کد لایسنس برای این دستگاه معتبر نیست.','This code is not valid for this device.');
-   if(p.exp&&Date.now()>p.exp)return q('.m').textContent=T('مهلت این کد تمام شده است.','This code has expired.');
-   if(p.iat>(+get('lic.iat')||0)){put('lic.iat',p.iat);put('lic.seen',p.iat)}const m=state(p);if(m)return q('.m').textContent=m;put('lic.code',code);line.textContent=info(p);d.close()};
-  d.showModal()}
- function askName(opt){if(d.open)return;d.innerHTML=`<b>${T('نام کاربری خود را وارد کنید','Choose a username')}</b><p class="m" role="alert"></p><input maxlength="40" style="box-sizing:border-box;width:100%;padding:10px;font:inherit;border:1px solid #bbb;border-radius:10px;margin-bottom:8px"><button class="b s ok">${T('ذخیره','Save')}</button>${opt?`<button class="b s no">${T('بستن','Close')}</button>`:''}`;
-  const q=c=>d.querySelector(c);q('input').value=get('lic.user')||'';if(opt)q('.no').onclick=()=>d.close();
-  q('.ok').onclick=()=>{const n=q('input').value.trim();if(!n)return q('.m').textContent=T('نام کاربری را بنویسید.','Enter a username.');put('lic.user',n);showName();d.close()};d.showModal()}
- d.oncancel=e=>e.preventDefault();
- let busy;async function check(){if(busy)return;busy=1;const p=await read(get('lic.code')||'');busy=0;const m=p?state(p):'';if(p)line.textContent=info(p);if(!p||m)return lock(m);if(!get('lic.user'))return askName();const n=Math.ceil((p.exp-Date.now())/864e5);if(p.exp&&n<=7&&!warned){warned=1;toast(T('روزهای باقی‌ماندهٔ لایسنس: '+fa(n),'License days left: '+n))}}
- d.onclose=check;check();setInterval(check,30000);addEventListener('visibilitychange',()=>{if(!document.hidden)check()})}
-</script></body></html>
+</script><script src="license.js"></script></body></html>
